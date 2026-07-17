@@ -538,6 +538,42 @@ export default function App() {
 
   return (
     <div className="app-root">
+      {/* Mobile Top Header */}
+      <div className="mobile-header-container">
+        <div className="mobile-subject-bar">
+          <button className="mobile-formula-sheet-trigger" onClick={() => setShowModal(true)} aria-label="Open Formula Sheet">
+            <BookIcon />
+          </button>
+          {SUBJECTS.map((subj) => (
+            <button
+              key={subj}
+              className={`mobile-subject-btn${selectedSubject === subj ? ' active' : ''}`}
+              onClick={() => handleSubjectChange(subj)}
+            >
+              {subj === 'All Subjects' ? 'All' : subj}
+            </button>
+          ))}
+        </div>
+        <div className="mobile-stats-bar" role="status" aria-live="polite">
+          <div className="mobile-stat-item">
+            <span className="mobile-stat-label">Correct</span>
+            <span className="mobile-stat-value correct">{stats.correct}</span>
+          </div>
+          <div className="mobile-stat-item">
+            <span className="mobile-stat-label">Incorrect</span>
+            <span className="mobile-stat-value wrong">{stats.incorrect}</span>
+          </div>
+          <div className="mobile-stat-item">
+            <span className="mobile-stat-label">Flagged</span>
+            <span className="mobile-stat-value flag">{stats.flagged}</span>
+          </div>
+          <div className="mobile-stat-item">
+            <span className="mobile-stat-label">Remaining</span>
+            <span className="mobile-stat-value gold">{isComplete ? 0 : stats.remaining}</span>
+          </div>
+        </div>
+      </div>
+
       {/* ── LEFT SIDEBAR ── */}
       <Sidebar
         selectedSubject={selectedSubject}

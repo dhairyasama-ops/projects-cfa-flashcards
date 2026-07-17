@@ -968,3 +968,327 @@ html, body, #root {
   color: var(--text-2);
   line-height: 1.6;
 }
+
+/* ════════════════════════════════════════
+   MOBILE RESPONSIVENESS OVERRIDES (<768px)
+════════════════════════════════════════ */
+.mobile-header-container {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  body, #root {
+    overflow: auto;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .app-root {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+    overflow: auto;
+    width: 100%;
+  }
+
+  .sidebar {
+    display: none !important;
+  }
+
+  .right-panel {
+    display: none !important;
+  }
+
+  .stats-bar {
+    display: none !important;
+  }
+
+  /* Mobile Top Header (Subject bar + stats bar) */
+  .mobile-header-container {
+    display: block;
+    width: 100%;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+
+  .mobile-subject-bar {
+    height: 44px;
+    background: var(--surface-1);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    overflow-x: auto;
+    gap: 4px;
+    padding: 0 12px;
+    align-items: center;
+    scrollbar-width: none;
+    white-space: nowrap;
+  }
+
+  .mobile-subject-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobile-subject-btn {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    background: transparent;
+    color: var(--text-2);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.12s ease;
+    flex-shrink: 0;
+  }
+
+  .mobile-subject-btn.active {
+    background: var(--gold-bg);
+    color: var(--gold);
+    border-color: var(--gold-border);
+  }
+
+  .mobile-formula-sheet-trigger {
+    background: var(--gold-bg);
+    color: var(--gold);
+    border: 1px solid var(--gold-border);
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    margin-right: 6px;
+  }
+
+  .mobile-stats-bar {
+    height: 36px;
+    background: var(--surface-1);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 0 16px;
+  }
+
+  .mobile-stat-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .mobile-stat-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+
+  .mobile-stat-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .mobile-stat-value.correct { color: var(--correct); }
+  .mobile-stat-value.wrong { color: var(--wrong); }
+  .mobile-stat-value.flag { color: var(--flag); }
+  .mobile-stat-value.gold { color: var(--gold); }
+
+  /* Main Area Adjustments */
+  .main-area {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    padding: 16px;
+    overflow: visible;
+  }
+
+  /* Card Area Adjustments */
+  .card-area {
+    padding: 8px 0;
+    height: auto;
+    overflow: visible;
+  }
+
+  .card-wrapper {
+    max-width: 100%;
+    width: 100%;
+    height: 280px;
+    min-height: 260px;
+    max-height: 300px;
+  }
+
+  .card-front {
+    padding: 24px 20px;
+    border-radius: 10px;
+  }
+
+  .card-back {
+    padding: 20px;
+    border-radius: 10px;
+    font-size: 14px;
+  }
+
+  .card-question {
+    font-size: 18px;
+    line-height: 1.4;
+  }
+
+  .card-topic-label {
+    font-size: 9px;
+  }
+
+  .card-subject-pill {
+    font-size: 9px;
+    padding: 3px 8px;
+  }
+
+  .card-answer {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .card-formula-block {
+    font-size: 12px;
+    padding: 10px 14px;
+  }
+
+  .card-example-block {
+    font-size: 12px;
+    padding-top: 12px;
+  }
+
+  .card-example-text {
+    font-size: 12px;
+  }
+
+  /* Actions Row Adjustments */
+  .action-row {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 12px;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .action-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .action-btn {
+    height: 38px;
+    padding: 0 14px;
+    font-size: 12px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+  /* Progress Bar Adjustments */
+  .progress-wrapper {
+    padding: 0 16px 16px;
+  }
+
+  .progress-label {
+    font-size: 10px;
+  }
+
+  /* Formula Modal Adjustments */
+  .modal-overlay {
+    padding: 12px;
+  }
+
+  .modal-container {
+    width: 95vw;
+    height: auto;
+    max-height: 88vh;
+    border-radius: 10px;
+  }
+
+  .modal-header {
+    padding: 16px;
+  }
+
+  .modal-title {
+    font-size: 16px;
+  }
+
+  .modal-subtitle {
+    font-size: 10px;
+  }
+
+  .modal-tabs {
+    padding: 0 12px;
+  }
+
+  .modal-tab {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .modal-content {
+    padding: 16px;
+  }
+
+  .formula-card {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 12px 14px;
+  }
+
+  .formula-notation {
+    font-size: 11px;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .formula-card-name {
+    font-size: 13px;
+  }
+
+  /* Completion Wrap Override */
+  .completion-wrap {
+    padding: 16px;
+    height: auto;
+  }
+
+  .completion-card {
+    padding: 32px 20px;
+    border-radius: 10px;
+  }
+
+  .completion-title {
+    font-size: 20px;
+  }
+
+  .completion-accuracy {
+    font-size: 40px;
+  }
+
+  .completion-pills {
+    margin-top: 20px;
+    gap: 6px;
+  }
+
+  .completion-pill {
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+
+  .completion-restart-btn {
+    margin-top: 24px;
+    padding: 10px 24px;
+    font-size: 13px;
+  }
+}
+
